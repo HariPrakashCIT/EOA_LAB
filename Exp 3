@@ -1,0 +1,12 @@
+Aim
+To implement a menu-driven Python application using functions and modular
+programming concepts to manage basic student information.
+Algorithm
+1. Start the program.
+2. Create an empty dictionary to store student records.
+3. Define functions to add, view, search, and delete student records.
+4. Display the menu repeatedly using a loop.
+5. Read the user&#39;s choice.
+6. Call the corresponding function based on the selected option.
+7. Continue until the Exit option is selected.
+8. Stop the program.
