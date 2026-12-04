@@ -1,0 +1,57 @@
+Aim
+To create and manipulate Pandas Series and DataFrames for analyzing a student dataset.
+
+Algorithm
+1. Start the program.
+2. Import the Pandas library.
+3. Create a Pandas Series containing marks.
+4. Create a DataFrame containing student details and marks.
+5. Calculate total or average marks and identify high-performing students.
+6. Display the Series and DataFrame results.
+7. Stop the program.
+
+Program
+# Pandas Series and DataFrame
+import pandas as pd
+marks = pd.Series([85, 91, 78, 88, 95],
+index=[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;])
+print(&quot;--- Pandas Series ---&quot;)
+print(marks)
+data = {
+&quot;RollNo&quot;: [101, 102, 103, 104, 105],
+&quot;Name&quot;: [&quot;Anitha&quot;, &quot;Bala&quot;, &quot;Chitra&quot;, &quot;Dinesh&quot;, &quot;Ezhil&quot;],
+&quot;Department&quot;: [&quot;CSE&quot;, &quot;CSE&quot;, &quot;ECE&quot;, &quot;CSE&quot;, &quot;ECE&quot;],
+&quot;Mark&quot;: [85, 91, 78, 88, 95]
+}
+df = pd.DataFrame(data)
+print(&quot;\n--- DataFrame ---&quot;)
+print(df)
+print(&quot;\nAverage Mark:&quot;, round(df[&quot;Mark&quot;].mean(), 2))
+print(&quot;\nStudents scoring above 85:&quot;)
+print(df[df[&quot;Mark&quot;] &gt; 85])
+
+Sample Output - IDE
+--- Pandas Series ---
+A 85
+B 91
+C 78
+D 88
+E 95
+dtype: int64
+--- DataFrame ---
+RollNo Name Department Mark
+0 101 Anitha CSE 85
+1 102 Bala CSE 91
+2 103 Chitra ECE 78
+3 104 Dinesh CSE 88
+4 105 Ezhil ECE 95
+Average Mark: 87.4
+Students scoring above 85:
+RollNo Name Department Mark
+1 102 Bala CSE 91
+3 104 Dinesh CSE 88
+4 105 Ezhil ECE 95
+
+Result
+Thus, Pandas Series and DataFrame were created and manipulated successfully for
+student dataset analysis.
