@@ -1,0 +1,81 @@
+Aim
+To perform data cleaning, missing value treatment, aggregation, and exploratory data
+analysis on a sample real-world-style student dataset using Pandas.
+
+Algorithm
+1. Start the program.
+2. Create or load a CSV dataset using Pandas.
+3. Inspect the dataset using head(), info(), and isnull().sum().
+4. Identify missing values.
+5. Fill missing numeric values with the column mean and missing categorical values with
+the mode.
+6. Remove duplicate records if present.
+7. Perform aggregation such as department-wise average marks.
+8. Perform exploratory analysis using descriptive statistics.
+9. Display the cleaned dataset and analysis results.
+10. Stop the program.
+
+Program
+# Data Cleaning and Exploratory Data Analysis using Pandas
+import pandas as pd
+data = {
+&quot;Name&quot;: [&quot;Anitha&quot;, &quot;Bala&quot;, &quot;Chitra&quot;, &quot;Dinesh&quot;, &quot;Ezhil&quot;, &quot;Fathima&quot;],
+&quot;Department&quot;: [&quot;CSE&quot;, &quot;CSE&quot;, &quot;ECE&quot;, &quot;CSE&quot;, &quot;ECE&quot;, &quot;CSE&quot;],
+&quot;Attendance&quot;: [92, 85, None, 88, 95, 90],
+&quot;Mark&quot;: [86, 91, 78, None, 95, 82]
+}
+df = pd.DataFrame(data)
+print(&quot;--- Original Dataset ---&quot;)
+print(df)
+print(&quot;\nMissing Values:&quot;)
+print(df.isnull().sum())
+# Missing value treatment
+df[&quot;Attendance&quot;] = df[&quot;Attendance&quot;].fillna(df[&quot;Attendance&quot;].mean())
+df[&quot;Mark&quot;] = df[&quot;Mark&quot;].fillna(df[&quot;Mark&quot;].mean())
+# Remove duplicate records
+df = df.drop_duplicates()
+print(&quot;\n--- Cleaned Dataset ---&quot;)
+print(df)
+print(&quot;\n--- Descriptive Statistics ---&quot;)
+print(df.describe())
+print(&quot;\n--- Department-wise Average Marks ---&quot;)
+print(df.groupby(&quot;Department&quot;)[&quot;Mark&quot;].mean().round(2))
+print(&quot;\n--- EDA Summary ---&quot;)
+print(&quot;Highest Mark :&quot;, df[&quot;Mark&quot;].max())
+print(&quot;Lowest Mark :&quot;, df[&quot;Mark&quot;].min())
+print(&quot;Average Mark :&quot;, round(df[&quot;Mark&quot;].mean(), 2))
+print(&quot;Average Attendance :&quot;, round(df[&quot;Attendance&quot;].mean(), 2))
+
+Sample Output
+--- Original Dataset ---
+Name Department Attendance Mark
+0 Anitha CSE 92.0 86.0
+1 Bala CSE 85.0 91.0
+2 Chitra ECE NaN 78.0
+3 Dinesh CSE 88.0 NaN
+4 Ezhil ECE 95.0 95.0
+5 Fathima CSE 90.0 82.0
+Missing Values:
+Name 0
+Department 0
+Attendance 1
+Mark 1
+dtype: int64
+--- Cleaned Dataset ---
+Name Department Attendance Mark
+0 Anitha CSE 92.0 86.000000
+1 Bala CSE 85.0 91.000000
+2 Chitra ECE 90.0 78.000000
+3 Dinesh CSE 88.0 86.400000
+4 Ezhil ECE 95.0 95.000000
+5 Fathima CSE 90.0 82.000000
+--- Department-wise Average Marks ---
+Department
+CSE 86.35
+ECE 86.50
+Name: Mark, dtype : float64
+--- EDA Summary ---
+Highest Mark : 95.0
+Lowest Mark : 78.0
+Average Mark : 86.4
+Average Attendance : 90.0
