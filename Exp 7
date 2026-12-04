@@ -79,3 +79,7 @@ Highest Mark : 95.0
 Lowest Mark : 78.0
 Average Mark : 86.4
 Average Attendance : 90.0
+
+Result:
+Thus, data cleaning, missing value treatment, aggregation, descriptive analysis, and basic
+exploratory data analysis were performed successfully using Pandas.
